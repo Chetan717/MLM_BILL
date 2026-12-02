@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {INVOICE_THEMES,resolveInvoiceTheme} from '../src/invoice-themes.js';
+import {invoicePrintableDocument} from '../src/invoice-print.js';
+import {recordPrintableDocument} from '../src/record-print.js';
+const doc={invoice:{id:'INV-10',date:'2026-11-21',total:500,paid:500},profile:{franchiseName:'Test Franchise'},customer:{name:'Test'},items:[{name:'Product',qty:1,price:500,pointType:'SP',pointValue:10}],printSettings:{saleFormat:'A4 Detailed'}};
+test('exactly eight unique global themes and safe default',()=>{assert.equal(INVOICE_THEMES.length,8);assert.equal(new Set(INVOICE_THEMES.map(x=>x.id)).size,8);assert.equal(resolveInvoiceTheme(null),'primary');assert.equal(resolveInvoiceTheme('invalid'),'primary')});
+test('primary remains compatible and themes do not change totals',()=>{const primary=invoicePrintableDocument(doc);assert.match(primary,/INV-10/);assert.match(primary,/Invoice Amount/);for(const {id} of INVOICE_THEMES){const html=invoicePrintableDocument({...doc,printSettings:{...doc.printSettings,invoiceTheme:id}});assert.match(html,/Product/);assert.match(html,/500/);assert.match(html,/Points/);if(id!=='primary')assert.notEqual(html,primary)}});
+test('quotation has no payment summary and advance receipt has no item table in every theme',()=>{for(const {id} of INVOICE_THEMES){const printSettings={invoiceTheme:id};const q=invoicePrintableDocument({...doc,documentType:'QUOTATION',nonSaleDocument:true,printSettings});assert.doesNotMatch(q,/class="inv-payments"/);const a=invoicePrintableDocument({...doc,documentType:'ADVANCE RECEIPT',nonSaleDocument:true,items:[],printSettings});assert.doesNotMatch(a,/class="inv-table"/);assert.match(a,/Advance Amount/)}});
+test('record print theme is used and thermal is readable',()=>{const record={type:'Dues Receipt',title:'Dues Receipt',fields:[['Paid','500']]};for(const {id} of INVOICE_THEMES){for(const fmt of ['A4','80mm']){const h=recordPrintableDocument(record,{printing:{invoiceTheme:id,duesFormat:fmt}});assert.match(h,/Paid/);assert.match(h,/500/)}}});

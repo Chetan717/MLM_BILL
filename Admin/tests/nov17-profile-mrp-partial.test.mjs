@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {executeCommand} from '../worker/business.js';
+const actor={id:'owner',name:'Owner',role:'owner'};
+const blank=()=>({franchises:[{id:'fr1',name:'Test'}],profiles:{fr1:{franchiseName:'Test',mobile:'',address:'',gst:''}},customers:[],products:[],invoices:[],mrpBills:[],payments:[],distributorReturns:[],orders:[],purchases:[],leakage:[],transfers:[],returns:[],adjustments:[],closings:[],deliveryHistory:[],staff:[],audit:[],cashOpening:5000,bankOpening:5000});
+const call=(s,a,p)=>executeCommand(s,a,p,actor,Date.parse('2026-11-17T10:00:00+05:30')).data;
+test('requires complete profile for both invoice types, then permits partial-paid conversion',()=>{
+ let s=blank();s=call(s,'product.add',{name:'A',sale:3000,mrp:5000,purchase:1000,stock:5});
+ const pid=s.products[0].id;
+ assert.throws(()=>call(s,'sale.create',{customerName:'Rahul',mobile:'9876543210',items:[{productId:pid,qty:1}]}),/Create your profile/);
+ assert.throws(()=>call(s,'mrp.create',{customerName:'Rahul',mobile:'9876543210',items:[{productId:pid,qty:1}]}),/Create your profile/);
+ s=call(s,'profile.update',{franchiseName:'Test Franchise',mobile:'9876543210',address:'Shop one',gst:'10ABCDE1234F1Z5',signature:''});
+ s=call(s,'mrp.create',{customerName:'Rahul',mobile:'9876543211',address:'Bihar',items:[{productId:pid,qty:1}],discountPercent:10,cash:4000});
+ assert.equal(s.mrpBills[0].paid,4000);
+ assert.equal(s.mrpBills[0].total,4500);
+ assert.equal(s.customers[0].name,'Rahul');
+ s=call(s,'mrp.convert',{mrpBillId:s.mrpBills[0].id,returnMode:'Cash'});
+ assert.equal(s.invoices[0].total,3000);
+ assert.equal(s.invoices[0].paid,3000);
+ assert.equal(s.distributorReturns[0].amount,1000);
+ assert.equal(s.mrpBills[0].uncollectedDuesAtConversion,500);
+ assert.equal(s.products[0].stock,5);
+});
+test('dues payment before conversion increases actual distributor return',()=>{
+ let s=blank();s=call(s,'profile.update',{franchiseName:'Test Franchise',mobile:'9876543210',address:'Shop one',gst:'10ABCDE1234F1Z5',signature:''});
+ s=call(s,'product.add',{name:'A',sale:3000,mrp:5000,purchase:1000,stock:5});
+ s=call(s,'mrp.create',{customerName:'Ravi',mobile:'9876543211',items:[{productId:s.products[0].id,qty:1}],discountPercent:10,cash:4000});
+ s=call(s,'mrp.receive',{mrpBillId:s.mrpBills[0].id,cash:500});
+ s=call(s,'mrp.convert',{mrpBillId:s.mrpBills[0].id,returnMode:'Cash'});
+ assert.equal(s.distributorReturns[0].amount,1500);
+ assert.equal(s.mrpBills[0].uncollectedDuesAtConversion,0);
+});

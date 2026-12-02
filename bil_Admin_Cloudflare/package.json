@@ -1,0 +1,26 @@
+{
+  "name": "mlm-saas-admin",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "vite preview",
+    "cf:dev": "npm run build && wrangler dev",
+    "cf:deploy": "npm run build && wrangler deploy",
+    "cf:migrate:local": "wrangler d1 migrations apply mlm-franchise-saas --local",
+    "cf:migrate:remote": "wrangler d1 migrations apply mlm-franchise-saas --remote",
+    "test": "node --experimental-sqlite --test tests/*.test.mjs",
+    "check:server": "node --check worker/index.js && node --check worker/business.js && node --check worker/sections.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.5",
+    "wrangler": "^4.0.0"
+  }
+}

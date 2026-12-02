@@ -1,0 +1,117 @@
+/* MLM BILL SOFTWARE public website – styles are isolated from the billing application. */
+.mlm-landing{--red:#c40c20;--red-dark:#990010;--ink:#171b28;--muted:#697280;--line:#e9eaf0;--rose:#fff1f2;--green:#054732;color:var(--ink);background:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
+.mlm-landing *{box-sizing:border-box}
+.mlm-landing a{text-decoration:none;color:inherit}
+.mlm-landing button,.mlm-landing input,.mlm-landing textarea{font:inherit}
+.mlm-land-container{max-width:1190px;margin:0 auto;padding:0 30px}
+.mlm-land-header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.97);border-bottom:1px solid #ececf2;box-shadow:0 3px 20px #1e22300b;backdrop-filter:blur(16px)}
+.mlm-land-header-inner{display:flex;justify-content:space-between;align-items:center;min-height:78px;gap:24px}
+.mlm-land-logo{display:flex;align-items:center;flex:none;width:210px;height:60px;overflow:hidden}
+.mlm-land-logo img{max-width:100%;width:100%;height:auto;display:block;object-fit:contain}
+.mlm-land-logo.is-small{width:178px;height:56px}
+.mlm-land-nav{display:flex;align-items:center;gap:26px;font-weight:700;font-size:13px}
+.mlm-land-nav>a:not(.mlm-land-nav-login){color:#30333c;transition:color .2s}
+.mlm-land-nav>a:not(.mlm-land-nav-login):hover{color:var(--red)}
+.mlm-land-nav-login{display:inline-flex;align-items:center;gap:8px;border-radius:9px;background:linear-gradient(135deg,#e72031,#a40517);color:white!important;padding:13px 20px;box-shadow:0 8px 18px #c40c2027;white-space:nowrap}
+.mlm-land-menu-toggle{display:none;background:#fff;border:1px solid #e1e1e8;border-radius:10px;padding:7px 9px;color:#2c2e35}
+.mlm-land-hero{background:radial-gradient(ellipse at 89% 12%,#ffe0e3 0%,transparent 46%),linear-gradient(110deg,#fff 30%,#fff7f8 71%,#ffe9eb);position:relative;overflow:hidden}
+.mlm-land-hero-decor{position:absolute;right:-130px;top:-180px;width:470px;height:470px;border:90px solid #e61a31;opacity:.09;transform:rotate(-31deg);border-radius:90px;pointer-events:none}
+.mlm-land-hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;align-items:center;gap:45px;padding-top:72px;padding-bottom:75px;position:relative}
+.mlm-land-eyebrow{font-weight:850;font-size:11px;letter-spacing:2px;color:#aa0a1d;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.mlm-land-eyebrow span{width:8px;height:8px;background:var(--red);border-radius:50%}
+.mlm-land-hero-copy h1{font-size:clamp(39px,4.55vw,61px);font-weight:860;letter-spacing:-2.2px;line-height:1.12;margin:21px 0 20px;color:#1a1b25}
+.mlm-land-hero-copy h1 span,.mlm-landing h2 span{color:var(--red)}
+.mlm-land-hero-copy>p{font-size:16px;color:#626775;max-width:510px;line-height:1.82;margin:0}
+.mlm-land-hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}
+.mlm-land-button{display:inline-flex;justify-content:center;align-items:center;gap:11px;border-radius:10px;padding:13px 21px;border:1px solid transparent;font-size:14px;font-weight:800;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.mlm-land-button:hover{transform:translateY(-2px)}
+.mlm-land-button-red{color:white!important;background:linear-gradient(112deg,#e61c31,#ac0015);box-shadow:0 10px 20px #bf001d2b}
+.mlm-land-button-outline{border:1px solid #c71830;color:#bb081c!important;background:white}
+.mlm-land-hero-checks{display:flex;gap:19px;flex-wrap:wrap;margin-top:29px}
+.mlm-land-hero-checks span{display:flex;align-items:center;gap:6px;color:#404451;font-size:12px;font-weight:700;white-space:nowrap}
+.mlm-land-hero-checks svg{width:17px;height:17px;color:#0b9659}
+.mlm-land-account-note{margin-top:17px!important;font-size:12px!important;color:#85828a!important;line-height:1.5!important}
+.mlm-land-preview{width:100%;border:11px solid #242935;border-radius:17px;box-shadow:0 29px 65px #17081030,0 7px 0 #babcc2;background:white;overflow:hidden}
+.mlm-land-preview-head{background:linear-gradient(95deg,#ae0015,#ec3344);color:#fff;min-height:39px;padding:8px 13px;display:flex;align-items:center;gap:8px;font-size:11px}
+.mlm-land-preview-head>b{font-size:13px;font-weight:900}
+.mlm-land-preview-head>span:nth-of-type(2){font-size:8px;letter-spacing:1px;opacity:.84}
+.mlm-land-preview-dot{height:9px;width:9px;border-radius:50%;background:#ffe5ac}
+.mlm-land-preview-avatar{margin-left:auto;display:grid;place-items:center;background:#ffe5e7;color:#b50018;height:24px;width:24px;border-radius:50%;font-weight:850}
+.mlm-land-preview-body{display:flex;min-height:332px}
+.mlm-land-preview-side{background:#9d0919;width:108px;padding:10px 6px;display:flex;flex-direction:column;gap:8px;color:white;flex-shrink:0;font-size:9px}
+.mlm-land-preview-side div{display:flex;gap:6px;align-items:center;padding:9px 7px;border-radius:5px;white-space:nowrap}
+.mlm-land-preview-side div.selected{background:#ed2337}
+.mlm-land-preview-content{flex:1;min-width:0;padding:16px;background:#f7f7f9}
+.mlm-land-preview-title,.mlm-land-chart-head{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.mlm-land-preview-title b{font-size:12px;display:block}
+.mlm-land-preview-title span{display:block;color:#9498a4;font-size:8px}
+.mlm-land-preview-month{background:white;border:1px solid #e3e4e9;border-radius:5px;padding:4px 8px;color:#737987!important;font-size:9px!important;white-space:nowrap}
+.mlm-land-preview-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+.mlm-land-preview-metrics>div{border:1px solid #e9e9f0;background:white;border-radius:6px;padding:9px;box-shadow:0 3px 10px #00000006;min-width:0}
+.mlm-land-preview-metrics span,.mlm-land-preview-metrics small{display:block;font-size:8px;color:#7e8594}
+.mlm-land-preview-metrics strong{display:block;color:#ae071d;font-size:clamp(12px,1.8vw,20px);white-space:nowrap}
+.mlm-land-preview-metrics small{color:#13a166}
+.mlm-land-preview-chart{background:white;border-radius:7px;padding:11px 12px;border:1px solid #e9e9f0}
+.mlm-land-chart-head b{font-size:10px}
+.mlm-land-chart-head span{font-size:8px;color:#8e93a0}
+.mlm-land-bars{height:114px;display:flex;align-items:end;gap:7px;border-bottom:1px solid #e6e7eb;background:repeating-linear-gradient(to top,transparent 0,transparent 27px,#eeeef1 28px,#eeeef1 29px);padding-top:8px}
+.mlm-land-bars i{flex:1;max-height:96%;min-height:5px;background:linear-gradient(180deg,#f45f70,#c60720);border-radius:3px 3px 0 0}
+.mlm-land-preview-row{display:flex;gap:10px;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.mlm-land-preview-row span{display:flex;align-items:center;gap:5px;font-size:9px;color:#626979}.mlm-land-preview-row svg{color:#12a363}
+.mlm-land-preview-label{background:#e8eaef;text-align:center;color:#7b8190;padding:6px;font-size:8px}
+.mlm-land-section{padding:75px 0;scroll-margin-top:82px}
+.mlm-land-section-white{background:#fff}
+.mlm-land-section-head{text-align:center;max-width:850px;margin:0 auto 37px}
+.mlm-land-eyebrow.centered{justify-content:center}
+.mlm-land-section-head h2,.mlm-land-preview-section h2,.mlm-land-contact h2{font-size:clamp(26px,3vw,38px);line-height:1.2;letter-spacing:-1px;margin:11px 0}
+.mlm-land-section-head p{margin:0;color:#717687;font-size:14px}
+.mlm-land-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mlm-land-feature{padding:26px 20px 22px;background:#fff;border:1px solid #e7e8eb;box-shadow:0 7px 22px #1a263209;border-radius:15px;transition:transform .2s,border-color .2s}
+.mlm-land-feature:hover{transform:translateY(-5px);border-color:#ffc5cb}
+.mlm-land-feature-icon{width:48px;height:48px;border-radius:12px;background:#ffe9ec;color:#c00821;display:grid;place-items:center;margin-bottom:20px}
+.mlm-land-feature h3{font-size:15px;line-height:1.35;margin:0 0 8px}.mlm-land-feature p{font-size:12px;line-height:1.75;color:#777d89;margin:0}
+.mlm-land-section-blush{background:linear-gradient(120deg,#fff9fa,#ffecef)}
+.mlm-land-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mlm-land-step{background:#fff;border:1px solid #f8dcdf;padding:25px;border-radius:14px;box-shadow:0 4px 15px #af12200b;position:relative;min-height:175px}
+.mlm-land-step-number{height:43px;width:43px;border-radius:50%;background:linear-gradient(120deg,#f32a40,#b60018);color:white;display:grid;place-items:center;font-weight:850;font-size:16px;margin-bottom:18px}
+.mlm-land-step h3{font-size:15px;margin:0 0 8px}.mlm-land-step p{font-size:12px;line-height:1.7;color:#787d87;margin:0}
+.mlm-land-preview-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.mlm-land-preview-section>div>p{font-size:14px;line-height:1.85;color:#707888;margin:14px 0 22px}
+.mlm-land-checklist{display:grid;gap:12px;margin:24px 0}.mlm-land-checklist div{display:flex;align-items:center;gap:10px;color:#414653;font-size:13px;font-weight:600}.mlm-land-checklist svg{height:18px;width:18px;border-radius:50%;background:#dbf6e8;color:#079557;padding:3px}
+.mlm-land-text-link{display:inline-flex;align-items:center;gap:8px;color:#c00b20!important;font-weight:800;font-size:13px}
+.mlm-land-trust{background:#fafafb;border-top:1px solid #f0f0f3;border-bottom:1px solid #f0f0f3;padding:42px 0}
+.mlm-land-trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.mlm-land-trust-row>div{padding:10px 24px;border-right:1px solid #e6e7eb}.mlm-land-trust-row>div:last-child{border-right:0}.mlm-land-trust-row svg{color:var(--red);height:27px;width:27px}.mlm-land-trust-row h3{font-size:15px;margin:10px 0 4px}.mlm-land-trust-row p{font-size:12px;color:#777d8c;margin:0;line-height:1.7}
+.mlm-land-contact{background:linear-gradient(125deg,#850011,#c41428 65%,#eb394d);color:white}
+.mlm-land-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.mlm-land-eyebrow.is-light{color:#ffd4dc}.mlm-land-contact h2{font-size:clamp(30px,3.8vw,49px);margin:18px 0}.mlm-land-contact h2 span{color:#ffe3a8}.mlm-land-contact-info>p{font-size:15px;line-height:1.85;color:#ffe8ed;max-width:450px}
+.mlm-land-contact-phone{display:flex;align-items:center;gap:15px;color:white!important;margin:34px 0 17px;padding:19px 18px;background:#ffffff18;border:1px solid #ffffff45;border-radius:14px;max-width:390px}
+.mlm-land-contact-phone svg:first-child{color:#e4ffe8}.mlm-land-contact-phone span{flex:1}.mlm-land-contact-phone small{display:block;font-size:12px;color:#ffecf0}.mlm-land-contact-phone strong{font-size:25px;letter-spacing:.5px}
+.mlm-land-no-signup{display:flex;align-items:center;gap:9px;color:#ffe5e9;font-size:12px;font-weight:600}
+.mlm-land-contact-card{background:#fff;color:#20232e;border-radius:18px;padding:28px;box-shadow:0 16px 60px #41001241}.mlm-land-contact-card h3{margin:0;font-size:20px;letter-spacing:-.4px}.mlm-land-contact-card>p{color:#7c8190;font-size:12px;margin:5px 0 18px}
+.mlm-land-enquiry-form{display:grid;gap:13px}.mlm-land-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mlm-land-enquiry-form label{display:grid;gap:6px;color:#393e49;font-size:12px;font-weight:800}.mlm-land-enquiry-form label span{color:var(--red)}
+.mlm-land-enquiry-form input,.mlm-land-enquiry-form textarea{width:100%;border:1px solid #dfe1e8;border-radius:9px;background:white;color:#2f3340;padding:11px 12px;outline:none;min-width:0;font-size:13px;font-weight:450;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.mlm-land-enquiry-form input:focus,.mlm-land-enquiry-form textarea:focus{border-color:#b70d22;box-shadow:0 0 0 3px #b70d221c}
+.mlm-land-enquiry-form button{width:100%;margin-top:2px}.mlm-land-form-error{background:#fff0f0;border:1px solid #ffb6bd;color:#ad0a1c;font-size:12px;padding:10px;border-radius:8px;margin:0}
+.mlm-land-enquiry-form .mlm-land-form-note{color:#858997;font-size:11px;margin:0;display:flex;gap:6px;align-items:center;line-height:1.6}
+.mlm-land-footer{background:#1c1d23;color:#d2d2da;padding:37px 0 0}.mlm-land-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.mlm-land-footer .mlm-land-logo{background:white;border-radius:8px;padding:5px 10px;width:200px;height:65px}.mlm-land-footer p{font-size:12px;color:#bec0c9;max-width:300px}.mlm-land-footer h4{font-size:13px;color:#fff;margin:4px 0 14px}.mlm-land-footer-links,.mlm-land-footer-grid>div:last-child{display:flex;flex-direction:column;gap:9px}.mlm-land-footer-links a,.mlm-land-footer-grid>div:last-child a,.mlm-land-footer small{font-size:12px;color:#bfc1ca}.mlm-land-footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #ffffff25;padding-top:20px;padding-bottom:20px;margin-top:30px;font-size:11px;color:#a8abb5}
+@media(max-width:1040px){.mlm-land-nav{gap:17px}.mlm-land-hero-grid{gap:28px}.mlm-land-hero-copy h1{font-size:45px}.mlm-land-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mlm-land-preview-section{gap:25px}.mlm-land-contact-grid{gap:35px}}
+@media(max-width:760px){.mlm-land-container{padding:0 18px}.mlm-land-header-inner{min-height:69px}.mlm-land-logo{width:165px;height:55px}.mlm-land-menu-toggle{display:flex}.mlm-land-nav{display:none;position:absolute;top:69px;left:0;right:0;background:white;box-shadow:0 12px 22px #0002;padding:18px;flex-direction:column;align-items:stretch;gap:0;z-index:100}.mlm-land-nav.open{display:flex}.mlm-land-nav>a{padding:11px 15px}.mlm-land-nav-login{justify-content:center;margin-top:9px}.mlm-land-hero-grid{grid-template-columns:1fr;padding-top:42px;padding-bottom:50px;gap:35px}.mlm-land-hero-copy h1{font-size:clamp(35px,9vw,50px)}.mlm-land-hero-copy>p{font-size:14px}.mlm-land-hero-checks{gap:12px}.mlm-land-preview{max-width:590px;margin:auto}.mlm-land-section{padding:58px 0}.mlm-land-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.mlm-land-preview-section{grid-template-columns:1fr}.mlm-land-contact-grid{grid-template-columns:1fr}.mlm-land-contact-card{padding:23px}.mlm-land-footer-grid{grid-template-columns:1fr 1fr}.mlm-land-footer-grid>div:first-child{grid-column:1/-1}.mlm-land-trust-row{grid-template-columns:1fr}.mlm-land-trust-row>div{border-right:0;border-bottom:1px solid #e7e7ec}.mlm-land-trust-row>div:last-child{border-bottom:0}}
+@media(max-width:480px){.mlm-land-hero-actions{display:grid;grid-template-columns:1fr 1fr}.mlm-land-hero-actions .mlm-land-button{padding:13px 10px;font-size:12px;gap:5px}.mlm-land-feature-grid,.mlm-land-steps{grid-template-columns:1fr}.mlm-land-feature{padding:20px}.mlm-land-hero-checks{gap:8px}.mlm-land-hero-checks span{font-size:11px}.mlm-land-preview{border-width:6px;border-radius:11px}.mlm-land-preview-body{min-height:270px}.mlm-land-preview-side{width:67px;font-size:6px}.mlm-land-preview-side div{gap:2px;padding:8px 3px}.mlm-land-preview-side svg{height:10px;width:10px}.mlm-land-preview-content{padding:8px}.mlm-land-preview-metrics{gap:4px}.mlm-land-preview-metrics>div{padding:6px 3px}.mlm-land-preview-metrics strong{font-size:12px}.mlm-land-preview-metrics span,.mlm-land-preview-metrics small{font-size:7px}.mlm-land-preview-row{display:none}.mlm-land-bars{height:85px;gap:3px}.mlm-land-contact-phone strong{font-size:21px}.mlm-land-fields{grid-template-columns:1fr}.mlm-land-footer-grid{grid-template-columns:1fr}.mlm-land-footer-grid>div:first-child{grid-column:auto}.mlm-land-footer-bottom{display:block}.mlm-land-footer-bottom span{display:block;margin:5px 0}}
+
+/* Public pricing display: no checkout, no card collection, manual admin activation only. */
+.mlm-land-pricing{background:linear-gradient(145deg,#fff8f8 0%,#fff 70%)}
+.mlm-land-pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:880px;margin:0 auto}
+.mlm-land-plan{background:#fff;border:1px solid #f0dce0;border-radius:20px;padding:30px;box-shadow:0 12px 45px #8d263011;position:relative;display:flex;flex-direction:column}
+.mlm-land-plan-featured{border:2px solid #c30b27;box-shadow:0 14px 45px #ba18281b}
+.mlm-land-plan-recommended{position:absolute;right:20px;top:-13px;background:#be0922;color:#fff;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.mlm-land-plan-duration{font-size:18px;font-weight:850;color:#232536;letter-spacing:-.3px}
+.mlm-land-plan-price{font-size:clamp(38px,4vw,54px);font-weight:900;color:#c20824;letter-spacing:-2px;margin:14px 0 0}
+.mlm-land-plan>p{font-size:12px;color:#6f7481;margin:0 0 23px}
+.mlm-land-plan-features{display:grid;gap:14px;margin:8px 0 28px;flex:1}
+.mlm-land-plan-features span{display:flex;align-items:center;gap:10px;font-size:13px;color:#454854;font-weight:600}
+.mlm-land-plan-features svg{flex-shrink:0;color:#138c52}
+.mlm-land-plan-buy{justify-content:center;width:100%;text-align:center;min-height:49px}
+.mlm-land-pricing-note{display:flex;gap:8px;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#777d88;margin:22px auto 0;max-width:740px;line-height:1.6}
+.mlm-land-pricing-note svg{flex-shrink:0}
+@media(max-width:650px){.mlm-land-pricing-grid{grid-template-columns:1fr;max-width:440px}.mlm-land-plan{padding:27px 22px}.mlm-land-pricing-note{align-items:flex-start;text-align:left}}

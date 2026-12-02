@@ -1,0 +1,3 @@
+/* Invoice PDF download error does not hide the invoice preview / print fallback. */
+.invoice-public-download-error{margin:0 0 12px;border:1px solid #f5c4be;background:#fff4f2;color:#a92925;border-radius:8px;padding:11px 13px;font-size:13px}
+@media print{.invoice-public-download-error{display:none!important}}

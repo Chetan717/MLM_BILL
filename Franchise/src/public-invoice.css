@@ -1,0 +1,9 @@
+.invoice-public-page{max-width:920px;margin:0 auto;padding:22px 12px 45px;color:#18314f;font-family:Arial,Helvetica,sans-serif}
+.invoice-public-toolbar{background:white;border:1px solid #dfe6ee;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.invoice-public-toolbar strong{display:block;font-size:17px}.invoice-public-toolbar small{display:block;color:#617389;margin-top:4px}
+.invoice-public-buttons{display:flex;gap:8px;flex-wrap:wrap}.invoice-public-buttons button{border:1px solid #174775;background:#174775;color:#fff;padding:11px 15px;border-radius:7px;font-weight:700;cursor:pointer;min-height:42px}.invoice-public-buttons button.outline{background:white;color:#174775}
+.invoice-public-sheet .inv-sheet{background:white;margin:0 auto;box-shadow:0 5px 26px #193a5e15;max-width:800px}
+.invoice-public-note{font-size:12px;text-align:center;color:#637588;margin:20px auto}
+.invoice-public-message{background:white;margin:60px auto;padding:35px;border-radius:10px;max-width:550px;text-align:center}
+@media(max-width:640px){.invoice-public-page{padding:10px 6px}.invoice-public-toolbar{align-items:stretch;flex-direction:column;margin:0 0 12px;padding:12px}.invoice-public-buttons button{flex:1}.invoice-public-sheet{overflow:auto}.invoice-public-sheet .inv-sheet{min-width:550px;zoom:.64}}
+@media print{.invoice-public-page{max-width:100%;margin:0;padding:0}.invoice-public-toolbar,.invoice-public-note{display:none!important}.invoice-public-sheet{overflow:visible!important}.invoice-public-sheet .inv-sheet{min-width:0!important;width:auto!important;zoom:1!important;box-shadow:none!important}}

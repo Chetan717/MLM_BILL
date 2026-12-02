@@ -1,0 +1,33 @@
+/* Branding overlay for the authenticated franchise UI only. Existing billing logic is untouched. */
+.mlm-brand-theme{--mlm-red:#c90c21;--mlm-red-dark:#960015;min-height:100vh}
+.mlm-brand-theme .sidebar{background:linear-gradient(169deg,#d6182d 0%,#a3071c 46%,#7c0618 100%);color:white}
+.mlm-brand-theme .sidebar .brand{display:flex;align-items:center;gap:8px;min-height:83px;padding:14px 12px;border-bottom:1px solid #ffffff2b;overflow:hidden}
+.mlm-brand-theme .sidebar .app-logo{object-fit:contain;background:#fff;border-radius:6px;padding:3px;width:min(145px,100%);max-height:54px;flex-shrink:1}
+.mlm-brand-theme .sidebar .app-brand-caption{font-size:9px;color:#ffe1e5;letter-spacing:.4px;display:none}
+.mlm-brand-theme .sidebar.collapsed .app-logo{width:51px;max-height:46px;object-fit:cover;object-position:left}
+.mlm-brand-theme .nav-item,.mlm-brand-theme .sidebar-bottom button{color:#ffe6ea}
+.mlm-brand-theme .nav-item:hover,.mlm-brand-theme .sidebar-bottom button:hover{background:#ffffff24;color:#fff}
+.mlm-brand-theme .nav-item.active{background:linear-gradient(110deg,#ff2d47,#e8112b);color:#fff;box-shadow:0 5px 15px #5a000935}
+.mlm-brand-theme .nav-item em{background:#fff;color:#b6001a}
+.mlm-brand-theme .topbar{border-bottom:2px solid #fbe4e7}
+.mlm-brand-theme .btn.primary,.mlm-brand-theme .saas-primary{background:linear-gradient(115deg,#dc152d,#b5001a);color:#fff}
+.mlm-brand-theme .btn.outline{border-color:#ffb0bb;color:#b6071f}
+.mlm-brand-theme .btn.ghost{background:#fff0f1;color:#ba1228}
+.mlm-brand-theme .tabbar button.selected{background:#cc1327;border-color:#cc1327}
+.mlm-brand-theme .quick button{background:#fff0f1;color:#b31128}
+.mlm-brand-theme .quick button:nth-child(even){background:#fff4f4;color:#ac1423}
+.mlm-brand-theme .user-icon{background:#ffe2e7;color:#aa0a1c}
+.mlm-brand-theme .section-heading h2{color:#262330}
+.mlm-brand-theme .topsearch{background:#fff6f7}
+.mlm-brand-theme .table-wrap th{background:#fff1f2;color:#88202d}
+.mlm-brand-theme .bar.bluebar{background:#cb142b}
+.mlm-brand-theme .bar.greenbar{background:#e65965}
+.mlm-brand-theme .panel{box-shadow:0 6px 20px #74131a0b}
+.mlm-brand-theme .field input:focus,.mlm-brand-theme .field select:focus{outline-color:#db172f}
+/* Keep the Login page independent of app shell; login is still handled by Cloudflare. */
+.login-logo-link{display:flex;justify-content:center;max-width:270px;margin:0 auto 10px}
+.login-logo{display:block;max-width:100%;height:auto;max-height:78px;object-fit:contain}
+.saas-login{background:radial-gradient(circle at 80% 16%,#ffd7dd,transparent 38%),linear-gradient(130deg,#fff7f8,#f8f9fc)}
+.saas-login-card{box-shadow:0 22px 70px #840b1830!important}
+.saas-login-card .saas-primary{background:linear-gradient(115deg,#db1832,#a70019);color:white}
+.saas-login-card input:focus{outline-color:#d21630}

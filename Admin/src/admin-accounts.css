@@ -1,0 +1,14 @@
+/* D1-backed, responsive Admin account/search/status and safe delete dialog. */
+.saas-account-toolbar{gap:12px;flex-wrap:wrap}
+.saas-account-toolbar .saas-search{min-width:min(260px,100%);flex:1}
+.saas-filter-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;white-space:nowrap;color:#3b536c}
+.saas-filter-label select{min-width:138px;background:white;border:1px solid #d9e4f1;border-radius:9px;padding:10px;color:#18324b}
+.saas-account-subhead{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:12px 0;font-size:12px;color:#5d6a79}
+.saas-delete-btn{border:1px solid #f2b3b3!important;color:#b91c1c!important;background:#fff4f4!important}
+.saas-delete-warning{padding:16px;background:#fff5f4;border:1px solid #f4c7bf;border-radius:12px;display:flex;flex-direction:column;gap:12px}
+.saas-delete-warning strong{color:#a51326}.saas-delete-warning p{margin:0;color:#5d5353;font-size:13px;line-height:1.6}
+.saas-delete-warning label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+.saas-delete-warning input,.saas-delete-warning textarea{width:100%;border:1px solid #d6bcc0;border-radius:8px;padding:10px;background:#fff;font:inherit}
+.saas-delete-confirm{background:#bb1729;color:white;border:1px solid #bb1729;border-radius:10px;padding:10px 18px;font-weight:700}
+.saas-delete-confirm:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:700px){.saas-account-toolbar .saas-search{flex-basis:100%}.saas-account-subhead{gap:5px}.saas-table-wrap{overflow-x:auto}}

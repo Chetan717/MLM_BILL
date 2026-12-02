@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {invoicePrintableDocument} from '../src/invoice-print.js';
+const base={invoice:{id:'S-1',date:'2026-11-19',total:2500,paid:2500},customer:{name:'Buyer'},profile:{franchiseName:'Store'},items:[{name:'Apple',qty:1,price:2500,pointValue:5,pointType:'SP'}],printFormat:'A4 Detailed'};
+test('cash-only displays Cash Received without empty bank or advance rows',()=>{const h=invoicePrintableDocument({...base,invoicePayments:[{type:'sale',mode:'Cash',amount:2500}]});assert.match(h,/>Cash Received</);assert.doesNotMatch(h,/>Bank Received</);assert.doesNotMatch(h,/>Advance Adjusted</);});
+test('bank + advance displays relevant rows only',()=>{const h=invoicePrintableDocument({...base,invoicePayments:[{type:'sale',mode:'Bank',amount:2000}],invoiceAdvances:[{amount:500}]});assert.match(h,/>Bank Received</);assert.match(h,/>Advance Adjusted</);assert.doesNotMatch(h,/>Cash Received</);});
+test('quotation does not show payment summary, keeps products and total',()=>{const h=invoicePrintableDocument({...base,nonSaleDocument:true,documentType:'QUOTATION'});assert.doesNotMatch(h,/<div class="inv-payments">/);assert.match(h,/>Apple</);assert.match(h,/>TOTAL</);});
+test('advance receipt has amount only and no products table',()=>{const h=invoicePrintableDocument({...base,nonSaleDocument:true,documentType:'ADVANCE RECEIPT',items:[]});assert.match(h,/>Advance Amount</);assert.doesNotMatch(h,/<table class="inv-table">/);});
+test('thermal: quotation and advance receipt hide irrelevant sections',()=>{const q=invoicePrintableDocument({...base,nonSaleDocument:true,documentType:'QUOTATION',printFormat:'Thermal Compact 80mm'});assert.doesNotMatch(q,/<div class="receipt-total">/);const a=invoicePrintableDocument({...base,nonSaleDocument:true,documentType:'ADVANCE RECEIPT',items:[],printFormat:'Thermal Compact 80mm'});assert.match(a,/Advance Amount/);assert.doesNotMatch(a,/receipt-lines/);});

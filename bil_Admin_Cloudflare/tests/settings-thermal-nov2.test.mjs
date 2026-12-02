@@ -1,0 +1,62 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {executeCommand,balanceFor,allowed} from '../worker/business.js';
+const actor={id:'owner-1',name:'Owner',role:'owner'};
+const date=new Date('2026-11-02T10:00:00+05:30').getTime();
+const empty=()=>({companies:[],franchises:[{id:'fr1',name:'Test'}],customers:[],products:[],invoices:[],payments:[],companyDuesPayments:[],orders:[],purchases:[],leakage:[],transfers:[],returns:[],adjustments:[],closings:[],deliveryHistory:[],staff:[],audit:[],cashOpening:2000,bankOpening:3000,whatsapp:false,quotations:[],profiles:{fr1:{franchiseName:'Test'}}});
+const apply=(s,action,payload,who=actor)=>executeCommand(s,action,payload,who,date).data;
+test('owner-only manual add and adjustment preserve sales payment cards',()=>{
+ let s=empty();s=apply(s,'finance.manual',{kind:'MANUAL_ADD',mode:'Cash',amount:1000,reason:'Opening owner cash contribution'});
+ s=apply(s,'finance.manual',{kind:'MANUAL_ADD',mode:'Bank',amount:500,reason:'Owner transfer from outside business'});
+ s=apply(s,'finance.manual',{kind:'MANUAL_ADJUSTMENT',mode:'Cash',direction:'Decrease',amount:300,reason:'Count correction'});
+ s=apply(s,'finance.manual',{kind:'MANUAL_ADJUSTMENT',mode:'Bank',direction:'Increase',amount:200,reason:'Statement correction'});
+ assert.deepEqual(balanceFor(s),{cash:2700,bank:3700});
+ assert.equal(s.payments.length,0);assert.equal(s.manualEntries.length,4);
+ assert.equal(s.manualEntries[0].amount,200);assert.equal(s.manualEntries[1].amount,-300);
+ assert.ok(s.audit.some(x=>x.action==='finance.manual'));
+ assert.throws(()=>apply(s,'finance.manual',{kind:'MANUAL_ADJUSTMENT',mode:'Cash',direction:'Decrease',amount:99999,reason:'Bad'}),/Insufficient/);
+ assert.throws(()=>apply(s,'finance.manual',{kind:'MANUAL_ADD',mode:'Cash',amount:100,reason:''}),/Invalid text/);
+ assert.equal(allowed('cashier','finance.manual'),false);
+ assert.throws(()=>apply(s,'finance.manual',{kind:'MANUAL_ADD',mode:'Cash',amount:100,reason:'x'},{id:'staff',name:'Staff',role:'cashier'}),/permission/);
+});
+test('settings are workspace scoped and input validated',()=>{
+ const a=empty(),b=empty();const result=apply(a,'settings.update',{section:'printing',values:{saleFormat:'58mm',showLogo:false,copies:2}});
+ assert.equal(result.settings.printing.saleFormat,'58mm');assert.equal(result.settings.printing.copies,2);
+ assert.equal(b.settings,undefined);
+ assert.throws(()=>apply(a,'settings.update',{section:'printing',values:{saleFormat:'55mm'}}),/Invalid settings value/);
+ assert.throws(()=>apply(a,'settings.update',{section:'billing',values:{secretAdminPassword:'123'}}),/Unknown settings field/);
+ assert.throws(()=>apply(a,'settings.update',{section:'printing',values:{copies:30}}),/Invalid settings value/);
+ assert.throws(()=>apply(a,'settings.update',{section:'general',values:{rowsPerPage:10000}}),/Invalid settings value/);
+ assert.throws(()=>apply(a,'settings.update',{section:'printing',values:{saleFormat:'A4'}},{id:'s',name:'Cashier',role:'cashier'}),/permission/);
+});
+test('edit sale invoice collects only new additional payment without recrediting the previous amount',()=>{
+ let s=empty();s=apply(s,'product.add',{name:'Juice',sale:1000,purchase:400,stock:20,min:3,pointType:'SP',pointValue:5});
+ s=apply(s,'product.add',{name:'Gift',sale:500,purchase:200,stock:20,min:1,pointType:'PV',pointValue:2});
+ let p1=s.products[0].id,p2=s.products[1].id;
+ s=apply(s,'sale.create',{customerName:'Rahul',mobile:'9876543210',items:[{productId:p1,qty:1}],cash:1000,online:0});
+ const inv=s.invoices[0].id;
+ s=apply(s,'sale.edit',{invoiceId:inv,items:[{productId:p1,qty:1},{productId:p2,qty:1}],cash:200,online:0});
+ assert.equal(s.invoices[0].total,1500);assert.equal(s.invoices[0].paid,1200);
+ assert.equal(s.payments.length,2);assert.deepEqual(s.payments.map(x=>x.amount),[200,1000]);
+ assert.equal(balanceFor(s).cash,3200);
+ assert.throws(()=>apply(s,'sale.edit',{invoiceId:inv,items:[{productId:p1,qty:1},{productId:p2,qty:1}],cash:500}),/exceeds/);
+});
+test('manual + settings changes persist in workspace without a D1 migration',()=>{
+ let s=empty();s=apply(s,'settings.update',{section:'general',values:{currency:'INR',rowsPerPage:25}});s=apply(s,'finance.manual',{kind:'MANUAL_ADD',mode:'Bank',amount:10,reason:'Test'});assert.deepEqual(JSON.parse(JSON.stringify(s)).settings.general,{currency:'INR',rowsPerPage:25});
+});
+test('payment correction changes cash/bank without duplicating new sale collection',()=>{
+ let s=empty();s=apply(s,'product.add',{name:'Product',sale:1000,purchase:100,stock:5,min:0,pointType:'None'});
+ const pid=s.products[0].id;
+ s=apply(s,'sale.create',{customerName:'Amit',mobile:'9090909090',items:[{productId:pid,qty:1}],cash:500});
+ const inv=s.invoices[0].id,paid=s.payments[0].id;
+ s=apply(s,'payment.correct',{paymentId:paid,amount:300,mode:'Cash',reason:'Cash count mismatch'});
+ assert.equal(s.invoices[0].paid,300);assert.equal(balanceFor(s).cash,2300);
+ s=apply(s,'payment.correct',{paymentId:paid,amount:300,mode:'Bank',utr:'BANKUTR111',reason:'Original mode was Bank'});
+ assert.equal(s.invoices[0].paid,300);assert.deepEqual(balanceFor(s),{cash:2000,bank:3300});
+ assert.equal(s.payments.length,1);assert.equal(s.paymentCorrections.length,2);
+ assert.equal(s.paymentCorrections[0].previousMode,'Cash');
+ s=apply(s,'payment.correct',{paymentId:paid,amount:0,mode:'Cash',reason:'Receipt was posted by error'});
+ assert.equal(s.invoices[0].paid,0);assert.deepEqual(balanceFor(s),{cash:2000,bank:3000});
+ assert.equal(s.payments[0].status,'Cancelled');
+ assert.equal(s.paymentCorrections.length,3);
+});
