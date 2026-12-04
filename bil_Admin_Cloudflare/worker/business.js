@@ -182,8 +182,13 @@ function refundEntireInvoice(s,i,payload,actor,at,date,kind){
 }
 
 const asItems=(s,rows,key='qty')=>{if(!Array.isArray(rows)||!rows.length||rows.length>70)bad('Choose 1–70 products');const known=new Set();return rows.map(row=>{const p=product(s,row.productId);if(known.has(p.id))bad('Duplicate product line');known.add(p.id);return {productId:p.id,qty:whole(row[key],100000)}}).map(x=>{if(x.qty<=0)bad('Quantity must be positive');return x})};
-const cashBalance=s=>money(s.cashOpening||0)+plus((s.manualEntries||[]).filter(x=>x.mode==='Cash').map(x=>money(Math.abs(x.amount))*(x.amount<0?-1:1)))+plus(s.payments.filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus((s.paymentReversals||[]).filter(x=>x.mode==='Cash'&&!x.payoutId).map(x=>money(x.amount)))+plus((s.orderRefunds||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus(s.orders.filter(x=>x.paymentMode==='Cash').map(x=>money(x.payment||0)))-plus((s.companyDuesPayments||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus(s.returns.filter(x=>x.mode==='Cash'&&!x.reversalBacked).map(x=>money(x.amount||0)))+plus((s.advanceReceipts||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus((s.advanceReturns||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus((s.refundPayouts||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus(s.transfers.map(x=>money(x.amount)));
-const bankBalance=s=>money(s.bankOpening||0)+plus((s.manualEntries||[]).filter(x=>x.mode==='Bank').map(x=>money(Math.abs(x.amount))*(x.amount<0?-1:1)))+plus(s.payments.filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus((s.paymentReversals||[]).filter(x=>x.mode==='Bank'&&!x.payoutId).map(x=>money(x.amount)))+plus((s.orderRefunds||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus(s.orders.filter(x=>x.paymentMode==='Bank').map(x=>money(x.payment||0)))-plus((s.companyDuesPayments||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus(s.returns.filter(x=>x.mode==='Bank'&&!x.reversalBacked).map(x=>money(x.amount||0)))+plus((s.advanceReceipts||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus((s.advanceReturns||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus((s.refundPayouts||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))+plus(s.transfers.map(x=>money(x.amount)));
+// Expense amounts are derived from the expense ledger exactly once, in paise.
+const expenseNet=(s,mode)=>plus((s.expenses||[]).map(e=>
+ -(e.mode===mode?money(e.amount||0):0)+(e.returns?.length
+ ?plus(e.returns.filter(r=>r.mode===mode).map(r=>money(r.amount||0)))
+ :(e.returnMode===mode?money(e.returnAmount||0):0))));
+const cashBalance=s=>expenseNet(s,'Cash')+-plus((s.distributorReturns||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount||0)))+money(s.cashOpening||0)+plus((s.manualEntries||[]).filter(x=>x.mode==='Cash'&&x.status!=='Reversed').map(x=>money(Math.abs(x.amount))*(x.amount<0?-1:1)))+plus(s.payments.filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus((s.paymentReversals||[]).filter(x=>x.mode==='Cash'&&!x.payoutId).map(x=>money(x.amount)))+plus((s.orderRefunds||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus(s.orders.filter(x=>x.paymentMode==='Cash').map(x=>money(x.payment||0)))-plus((s.companyDuesPayments||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus(s.returns.filter(x=>x.mode==='Cash'&&!x.reversalBacked).map(x=>money(x.amount||0)))+plus((s.advanceReceipts||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus((s.advanceReturns||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus((s.refundPayouts||[]).filter(x=>x.mode==='Cash').map(x=>money(x.amount)))-plus(s.transfers.map(x=>money(x.amount)));
+const bankBalance=s=>expenseNet(s,'Bank')+-plus((s.distributorReturns||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount||0)))+money(s.bankOpening||0)+plus((s.manualEntries||[]).filter(x=>x.mode==='Bank'&&x.status!=='Reversed').map(x=>money(Math.abs(x.amount))*(x.amount<0?-1:1)))+plus(s.payments.filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus((s.paymentReversals||[]).filter(x=>x.mode==='Bank'&&!x.payoutId).map(x=>money(x.amount)))+plus((s.orderRefunds||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus(s.orders.filter(x=>x.paymentMode==='Bank').map(x=>money(x.payment||0)))-plus((s.companyDuesPayments||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus(s.returns.filter(x=>x.mode==='Bank'&&!x.reversalBacked).map(x=>money(x.amount||0)))+plus((s.advanceReceipts||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus((s.advanceReturns||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))-plus((s.refundPayouts||[]).filter(x=>x.mode==='Bank').map(x=>money(x.amount)))+plus(s.transfers.map(x=>money(x.amount)));
 const requireFunds=(s,mode,cents)=>{if(cents>(mode==='Cash'?cashBalance(s):bankBalance(s)))bad(`Insufficient ${mode} balance`)};
 const payment=(s,{invoiceId,customerId,type,cash,bank,utr,receipt,date})=>{if(cash>0)s.payments.unshift({id:uid('pay'),invoiceId,customerId,date,amount:rs(cash),mode:'Cash',type,utr:'',receipt:'',at:new Date().toISOString(),status:'Active'});if(bank>0){const key=bankUTR(s,utr);s.payments.unshift({id:uid('pay'),invoiceId,customerId,date,amount:rs(bank),mode:'Bank',type,utr:key,receipt:typeof receipt==='string'?receipt.slice(0,200):'',at:new Date().toISOString(),status:'Active'})}};
 const statusOfInvoice=i=>i.items.every(x=>x.delivered===x.qty)?'Delivered':i.items.some(x=>x.delivered>0)?'Partially Delivered':'Pending';
@@ -510,6 +515,44 @@ export function executeCommand(original,action,payload,actor,at=Date.now()){
  case 'leakage.replace':{
   const claims=Array.isArray(payload.lines)?payload.lines:[];if(!claims.length)bad('Select leakage claims');const seen=new Set(),changes=[];for(const x of claims){if(seen.has(x.id))bad('Repeated leakage claim');seen.add(x.id);const claim=find(s.leakage,x.id,'Leakage claim'),qty=whole(x.qty);if(claim.status==='Void')bad('Leakage claim was cancelled');if(qty>claim.qty-claim.replaced)bad('Replacement exceeds leakage pending');changes.push({claim,qty})}if(!changes.some(x=>x.qty))bad('Enter replacement quantity');for(const {claim,qty} of changes){claim.replaced+=qty;claim.status=claim.replaced===claim.qty?'Resolved':'Partial';product(s,claim.productId).stock+=qty}detail=`Good leakage replacements: ${plus(changes.map(x=>x.qty))}`;break;
  }
+ case 'expense.add':{
+  const name=str(payload.name,200),reason=str(payload.reason||'',500,false),amount=money(payload.amount),mode=payload.mode;
+  if(!['Cash','Bank'].includes(mode)||amount<=0)bad('Select Cash/Bank and enter a positive expense amount');
+  const requestId=payload.requestId===undefined?'':str(payload.requestId,100);
+  if(requestId&&!/^[a-z0-9-]{10,100}$/i.test(requestId))bad('Invalid expense request ID');
+  s.expenses??=[];
+  // A lost response followed by a retry must not create a second debit.
+  const existing=requestId?s.expenses.find(e=>e.requestId===requestId):null;
+  if(existing){
+   if(existing.actorId!==actor.id||existing.name!==name||existing.reason!==reason||money(existing.amount)!==amount||existing.mode!==mode)bad('Expense request already used. Check Expense List before starting another expense.',409);
+   return {data:s,result:{expenseId:existing.id,alreadySaved:true},detail:`Expense ${existing.id} already saved`,date};
+  }
+  requireFunds(s,mode,amount);
+  const e={id:uid('EXP'),date,at:new Date(at).toISOString(),name,reason,amount:rs(amount),mode,returnAmount:0,returns:[],status:'Active',by:actor.name,actorId:actor.id,...(requestId?{requestId}:{})};
+  s.expenses.unshift(e);detail=`Expense ${e.id}: ${name}, ${rs(amount)} ${mode}`;result={expenseId:e.id};break;
+ }
+ case 'expense.return':{
+  const e=find(s.expenses||[],str(payload.expenseId,120),'Expense');
+  const mode=payload.mode,type=payload.returnType||'All';
+  if(!['Cash','Bank'].includes(mode)||!['All','Manual'].includes(type))bad('Choose Cash/Bank and valid return type');
+  const requestId=payload.requestId===undefined?'':str(payload.requestId,100);
+  if(requestId&&!/^[a-z0-9-]{10,100}$/i.test(requestId))bad('Invalid expense return request ID');
+  const existing=requestId?(e.returns||[]).find(r=>r.requestId===requestId):null;
+  if(existing){
+   if(existing.actorId!==actor.id||existing.mode!==mode||existing.returnType!==type||(type==='Manual'&&money(payload.amount)!==money(existing.amount)))bad('Expense return request already used',409);
+   return {data:s,result:{expenseId:e.id,returnId:existing.id,alreadySaved:true},detail:`Expense ${e.id} return already saved`,date};
+  }
+  const previous=e.returns?.length?plus(e.returns.map(r=>money(r.amount||0))):money(e.returnAmount||0);
+  const remaining=money(e.amount)-previous;
+  if(e.status==='Returned'||remaining<=0)bad('Expense already fully returned',409);
+  const amount=type==='All'?remaining:money(payload.amount);
+  if(amount<=0||amount>remaining)bad('Return amount exceeds remaining expense');
+  // Preserve older single-return records before appending further returns.
+  if(!e.returns?.length)e.returns=previous>0?[{id:uid('EXR'),date:e.returnDate||e.date,mode:e.returnMode,amount:rs(previous)}]:[];
+  const r={id:uid('EXR'),date,at:new Date(at).toISOString(),mode,amount:rs(amount),by:actor.name,actorId:actor.id,returnType:type,...(requestId?{requestId}:{})};
+  e.returns.push(r);e.returnAmount=rs(previous+amount);e.returnDate=date;e.returnMode=mode;e.status=amount===remaining?'Returned':'Partial';
+  detail=`Expense ${e.id} returned ${r.amount} ${mode}`;result={expenseId:e.id,returnId:r.id};break;
+ }
  case 'cash.transfer':{
   const amt=money(payload.amount),receipt=str(payload.receipt||'',200,false);if(!amt)bad('Transfer amount must be positive');requireFunds(s,'Cash',amt);s.transfers.unshift({id:uid('TR'),date,amount:rs(amt),from:'Cash',to:'Bank',receipt});detail=`Cash → Bank ${rs(amt)}`;break;
  }
@@ -633,7 +676,7 @@ export function executeCommand(original,action,payload,actor,at=Date.now()){
   const franchiseId='fr1';s.profiles??={};s.profiles[franchiseId]={franchiseName:str(payload.franchiseName,200),ownerName:str(payload.ownerName||s.profiles[franchiseId]?.ownerName||'',160,false),address:str(payload.address||'',500,false),gst:str(payload.gst||'',30,false),mobile:str(payload.mobile||'',20,false),email:str(payload.email||'',190,false),logo:(typeof payload.logo==='string'&&payload.logo.length<=450000?payload.logo:s.profiles[franchiseId]?.logo||'')};detail=`Updated franchise profile`;break;
  }
  case 'finance.opening':{
-  if(s.payments.length||s.orders.length||s.transfers.length||s.returns.length)bad('Opening balances locked after first financial transaction');s.cashOpening=rs(money(payload.cash));s.bankOpening=rs(money(payload.bank));detail=`Opening funds cash ${s.cashOpening} bank ${s.bankOpening}`;break;
+  if(s.payments.length||s.orders.length||s.transfers.length||s.returns.length||(s.expenses||[]).length)bad('Opening balances locked after first financial transaction');s.cashOpening=rs(money(payload.cash));s.bankOpening=rs(money(payload.bank));detail=`Opening funds cash ${s.cashOpening} bank ${s.bankOpening}`;break;
  }
  case 'staff.create':{
   const name=str(payload.name,160),mobile=str(payload.mobile,10),staffRole=payload.role;if(!['manager','cashier'].includes(staffRole))bad('Staff role must be Manager or Cashier');if(!/^[6-9][0-9]{9}$/.test(mobile))bad('Enter valid Indian 10-digit mobile number');const staffId=payload.staffId;if(!staffId||typeof staffId!=='string')bad('Missing staff ID');let grants=null;

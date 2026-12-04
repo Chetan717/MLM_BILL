@@ -63,7 +63,7 @@ const internalEmail=uid=>`${uid}@login.invalid`;
 const validDate=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&!Number.isNaN(Date.parse(v+'T00:00:00Z'));
 const small=(v,max=200)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 function emptyWorkspace(name){return {
- companies:[],franchises:[{id:'fr1',companyId:'',name,city:'',manager:'Owner'}],customers:[],products:[],invoices:[],payments:[],advanceReceipts:[],advanceAllocations:[],advanceReturns:[],refundPayouts:[],companyDuesPayments:[],orders:[],purchases:[],leakage:[],transfers:[],returns:[],adjustments:[],closings:[],deliveryHistory:[],stockChecks:[],staff:[],audit:[],cashOpening:0,bankOpening:0,manualEntries:[],settings:{},whatsapp:false,quotations:[],profiles:{fr1:{franchiseName:name,address:'',gst:'',mobile:'',email:'',logo:''}}
+ companies:[],franchises:[{id:'fr1',companyId:'',name,city:'',manager:'Owner'}],customers:[],products:[],invoices:[],payments:[],advanceReceipts:[],advanceAllocations:[],advanceReturns:[],refundPayouts:[],companyDuesPayments:[],orders:[],purchases:[],leakage:[],transfers:[],returns:[],adjustments:[],closings:[],deliveryHistory:[],stockChecks:[],staff:[],audit:[],cashOpening:0,bankOpening:0,manualEntries:[],expenses:[],settings:{},whatsapp:false,quotations:[],profiles:{fr1:{franchiseName:name,address:'',gst:'',mobile:'',email:'',logo:''}}
 };}
 async function loadWorkspace(db,tenantId){
  const [meta,parts]=await Promise.all([
@@ -104,6 +104,7 @@ function workspaceForStaff(raw,user){
  }
  if(!has('view.quotation','quotation.create','quotation.update','quotation.delete','sale.create'))blank('quotations');
  if(!has('view.points','points.mark')){data.pointCorrections=[];data.pointUsageEvents=[];}
+ if(!has('view.expense','expense.return','view.finance','view.closing','closing.create','view.reports'))blank('expenses');
  if(!has('view.audit'))blank('audit');
  blank('staff');
  return data;

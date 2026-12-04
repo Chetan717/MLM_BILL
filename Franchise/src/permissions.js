@@ -33,6 +33,7 @@ export const STAFF_PERMISSION_TREE = [
  {menu:'Other',submenus:[
    {name:'Invoice Point',page:'Pending Point',actions:[['View Pending Points','view.points'],['Mark Points Used','points.mark']]},
    {name:'Approved Point List',page:'Approved Point List',actions:[['View Approved Points','view.points']]},
+   {name:'Required Stock',page:'Required Stock',actions:[['View Required Stock','view.points'],['Access with Mark Points','points.mark']]},
    {name:'Audit History',page:'Audit History',actions:[['View Audit','view.audit']]},
    {name:'Reports',page:'Reports',actions:[['View Reports','view.reports']]},
    {name:'Settings',page:'Settings',actions:[['View Settings','view.settings'],['Change Settings','settings.update']]},
